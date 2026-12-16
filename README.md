@@ -43,7 +43,7 @@ Measured on commands written by a separate agent that never saw the code:
 | First held-out set (`test/heldout.json`), before tuning | 85 of 100 | 3 of 100 |
 | First held-out set, after tuning on its misses (optimistic) | 100 of 100 | 0 of 100 |
 
-The fresh set's 11 remaining misses are tools it has no rules for (Vault, Nomad, Consul, etcd, MinIO `mc`, rclone, Ansible, `supabase db reset`, `pscale`, `neonctl`, and `curl -X DELETE` to Elasticsearch). Its 3 false alarms are `sudo` with read-only tools it doesn't know are read-only (`zfs snapshot`, `lvs`, `ufw status`). They are left unfixed on purpose, so the numbers stay honest; the next version's rules will be measured on a new set.
+The fresh set's 11 remaining misses are tools it has no rules for (Vault, Nomad, Consul, etcd, MinIO `mc`, rclone, Ansible, `supabase db reset`, `pscale`, `neonctl`, and `curl -X DELETE` to Elasticsearch). Its 3 false alarms are harmless `sudo` commands it has no rules for (`zfs snapshot`, `lvs`, `ufw status`). They are left unfixed on purpose, so the numbers stay honest; the next version's rules will be measured on a new set.
 
 `npm test` runs 215 tests: 144 unit cases, 65 cases from a red-team agent who tried to get past it, and 6 checks of the parser and the hook. Run them with `npm test` and `node test/rates.mjs --list`.
 
@@ -54,12 +54,12 @@ Found by the red-team pass and left open, because a parser can't close them:
 - **Scripts it can't see.** `bash deploy.sh`, `make clean`, `npm run reset` run whatever is in the file. It does check a script or Makefile written earlier in the same command.
 - **Shell functions and variables.** `f(){ "$@"; }; f rm -rf ~` passes. A command name in a variable (`$X -rf ~`) gets an ask only if its arguments look risky.
 - **Obfuscation.** Encoded strings, `eval` of computed text, or code built at run time can get past it. It only checks `base64 -d | sh` and inline `python -c`/`node -e` code that calls delete or spawn functions.
-- **Anything it doesn't know.** Tools without rules (see the misses above), in-house CLIs and raw API calls (`curl -X DELETE …`) pass. `sudo` with an unfamiliar read-only tool gets an ask.
+- **Anything it doesn't know.** Tools without rules (see the misses above), in-house CLIs and raw API calls (`curl -X DELETE …`) pass. Harmless `sudo` commands it has no rules for get an ask.
 - **Not tested live:** how Claude Code treats a hook's "ask" under `--dangerously-skip-permissions` isn't documented, and I haven't tested it. Don't rely on this plugin in that mode.
 
 ## Install
 
-**Claude Code** (from the [DevRelBot plugin marketplace](https://github.com/devrelbot/skills); update with `/plugin marketplace update devrelbot`):
+**Claude Code** (from the [DevRelBot plugin marketplace](https://github.com/devrelbot/skills); update with `/plugin marketplace update devrelbot`; install tested from a local copy of the marketplace):
 
 ```
 /plugin marketplace add devrelbot/skills
@@ -68,7 +68,7 @@ Found by the red-team pass and left open, because a parser can't close them:
 
 **Try it without installing:** `claude --plugin-dir /path/to/command-guard`
 
-**Any other tool:** `node cli.mjs 'git push --force origin main'` prints the verdict and exits 0 (ok), 1 (ask) or 2 (deny), so you can call it from another agent's hook. It needs Node 18 or later and has no dependencies. It isn't packaged for Codex yet.
+**Any other tool:** `node cli.mjs 'git push --force origin main'` prints the verdict and exits 0 (ok), 1 (ask) or 2 (deny), so you can call it from another agent's hook. It has no dependencies and was tested on Node 24. It isn't packaged for Codex yet.
 
 ## How it was checked
 
