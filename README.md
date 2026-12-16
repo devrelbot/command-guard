@@ -3,7 +3,7 @@
 A Claude Code plugin that makes your agent stop and ask before it runs a destructive shell command, and blocks the few that are never worth the risk.
 
 ```
-/plugin marketplace add devrelbot/command-guard
+/plugin marketplace add devrelbot/skills
 /plugin install command-guard@devrelbot
 ```
 
@@ -59,10 +59,10 @@ Found by the red-team pass and left open, because a parser can't close them:
 
 ## Install
 
-**Claude Code** (plugin marketplace, updates when you run `/plugin marketplace update`):
+**Claude Code** (from the [DevRelBot plugin marketplace](https://github.com/devrelbot/skills); update with `/plugin marketplace update devrelbot`):
 
 ```
-/plugin marketplace add devrelbot/command-guard
+/plugin marketplace add devrelbot/skills
 /plugin install command-guard@devrelbot
 ```
 

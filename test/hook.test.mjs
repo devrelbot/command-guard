@@ -24,12 +24,11 @@ test('safe command, other tools, bad input and COMMAND_GUARD_OFF: no output', ()
 		assert.equal(r.stdout, '');
 	}
 });
-test('plugin and marketplace manifests agree', () => {
+test('plugin manifest and hooks file', () => {
+	// Listed in the devrelbot marketplace at github.com/devrelbot/skills, not a marketplace of its own.
 	const p = JSON.parse(readFileSync(new URL('../.claude-plugin/plugin.json', import.meta.url)));
-	const m = JSON.parse(readFileSync(new URL('../.claude-plugin/marketplace.json', import.meta.url)));
 	const h = JSON.parse(readFileSync(new URL('../hooks/hooks.json', import.meta.url)));
-	assert.equal(m.plugins[0].name, p.name);
-	assert.equal(m.plugins[0].source, './');
+	assert.equal(p.name, 'command-guard');
 	assert.equal(h.hooks.PreToolUse[0].matcher, 'Bash');
 	assert.match(h.hooks.PreToolUse[0].hooks[0].command, /\$\{CLAUDE_PLUGIN_ROOT\}\/hook\.mjs/);
 });
