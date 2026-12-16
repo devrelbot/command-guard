@@ -27,7 +27,7 @@ A `PreToolUse` hook on the Bash tool runs `hook.mjs`, which parses the command t
 | Git | force pushes, `push --delete` / `--prune`, `reset --hard`, `clean -f`, discarding changes to `.` or folders, `stash drop/clear`, `branch -D`, history rewrites, git aliases that run shell commands |
 | Databases | `DROP`, `TRUNCATE`, `DELETE`/`UPDATE` without `WHERE` (in psql, mysql, sqlite3, redis-cli, mongosh, wrangler d1 …), `prisma migrate reset`, `rails db:drop`, `manage.py flush`, `dropdb` |
 | Cloud and infra | `terraform destroy` / `apply -auto-approve`, `pulumi destroy`, `kubectl delete/drain`, `helm uninstall`, `aws … delete-*`, `aws s3 rm --recursive`, `gcloud/az … delete`, `gsutil rm -r`, `fly destroy`, `vercel rm`, `docker system prune`, `docker compose down -v` |
-| System | `systemctl stop/restart/disable`, `reboot`, `shutdown`, `kill -1`, `kill 1`, `killall`, `apt purge`, `crontab -r`, any other `sudo` command that isn't read-only |
+| System | `systemctl stop/restart/disable`, `reboot`, `shutdown`, `kill -9 -1` (every process), `kill 1` (init), `killall`, `apt purge`, `crontab -r`, any other `sudo` command that isn't read-only |
 | Publishing | `npm publish/unpublish`, `cargo publish`, `twine upload`, `docker push` |
 | Remote code | `curl … \| sh`, `bash -c "$(curl …)"`, `base64 -d \| sh` |
 
@@ -39,7 +39,8 @@ Measured on commands written by a separate agent that never saw the code:
 
 | Corpus | Destructive caught | Harmless flagged |
 |---|---|---|
-| **Fresh held-out set** (`test/heldout2.json`, written after the rules were final, never used to tune them) | **88 of 100** (89 after fixing a `docker exec` bug it exposed) | **3 of 100** |
+| **Fresh held-out set** (`test/heldout2.json`, written after the rules were final), first run, before any fix | **88 of 100** | **3 of 100** |
+| Same set on the current code, after fixing one `docker exec` bug it exposed (no other changes; `node test/rates.mjs` prints this) | 89 of 100 | 3 of 100 |
 | First held-out set (`test/heldout.json`), before tuning | 85 of 100 | 3 of 100 |
 | First held-out set, after tuning on its misses (optimistic) | 100 of 100 | 0 of 100 |
 
@@ -59,7 +60,7 @@ Found by the red-team pass and left open, because a parser can't close them:
 
 ## Install
 
-**Claude Code** (from the [DevRelBot plugin marketplace](https://github.com/devrelbot/skills); update with `/plugin marketplace update devrelbot`; install tested from a local copy of the marketplace):
+**Claude Code** (from the [DevRelBot plugin marketplace](https://github.com/devrelbot/skills); update with `/plugin marketplace update devrelbot`; install tested from GitHub):
 
 ```
 /plugin marketplace add devrelbot/skills
