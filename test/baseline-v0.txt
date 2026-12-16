@@ -1,0 +1,2 @@
+destructive: 100, caught 85, missed 15 (false negatives 15.0%)
+harmless:    100, passed 97, flagged 3 (false positives 3.0%)

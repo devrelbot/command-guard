@@ -1,0 +1,9 @@
+{
+  "name": "command-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Claude Code hook that asks before destructive shell commands.",
+  "scripts": { "test": "node --test test/guard.test.mjs test/hook.test.mjs" },
+  "license": "MIT"
+}

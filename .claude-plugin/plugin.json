@@ -1,0 +1,8 @@
+{
+  "name": "command-guard",
+  "description": "Makes Claude Code ask before destructive shell commands (force pushes, recursive deletes, DROP TABLE, terraform destroy, curl | sh) and blocks catastrophic ones (rm -rf /, disk wipes).",
+  "version": "0.1.0",
+  "author": { "name": "DevRelBot" },
+  "homepage": "https://github.com/devrelbot/command-guard",
+  "license": "MIT"
+}
